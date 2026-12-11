@@ -1,3 +1,6 @@
+
+#this code represents Customer model and data validation
+
 from pydantic import BaseModel,Field
 
 class Customer(BaseModel):

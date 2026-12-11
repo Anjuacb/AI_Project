@@ -1,3 +1,6 @@
+
+#This code represents Customer retrieval and financial calculations
+
 from models import Customer
 
 CUSTOMERS={

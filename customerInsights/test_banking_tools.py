@@ -1,3 +1,6 @@
+
+# this code represents Verify banking functionality
+
 import pytest
 from pydantic import ValidationError
 from models import Customer
