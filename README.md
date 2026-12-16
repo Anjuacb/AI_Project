@@ -35,3 +35,12 @@
 - Added five unit tests for structured responses and validation.
 - Live AWS Bedrock inference pending.
 
+## Day 5 - PostgreSQL and Database Design
+
+- Configured PostgreSQL and pgAdmin.
+- Designed relational banking database tables for customers and loans.
+- Implemented primary keys, foreign keys and data validation constraints.
+- Inserted synthetic customer and loan records.
+- Implemented SQL queries for customer retrieval and loan aggregation.
+- Spring Boot database integration and repayment table pending.
+

@@ -8,6 +8,7 @@ from langchain_aws import ChatBedrockConverse
 from prompts import SYSTEM_PROMPT
 from response_models import BankingSummary
 
+#Creates a reusable template containing system and human messages. We are reusing the system prompt from Day 3.
 PROMPT=ChatPromptTemplate.from_messages([
     ("system", SYSTEM_PROMPT),
     ("human","{customer_data}" )
@@ -15,6 +16,9 @@ PROMPT=ChatPromptTemplate.from_messages([
 
 def mock_model(prompt_value:ChatPromptTemplate)->BankingSummary:
     messages=prompt_value.to_messages()
+    #messages[-1] : Retrieves the last element in the list, which is our HumanMessage
+    # .content Extracts the actual text content from the message object.
+    # json.loads() Converts the JSON string into a Python dictionary.
     data=json.loads(messages[-1].content)
     return BankingSummary(
         customer_id=data["customer_id"],
@@ -25,6 +29,8 @@ def mock_model(prompt_value:ChatPromptTemplate)->BankingSummary:
         missing_information=[]
     )
 
+#validation method services the purpose to ensure that returned financial values match our original banking data.
+#Pydantic validates the schema, but it cannot independently determine whether financial values are factually correct.
 def validate_financial_data(
         result:BankingSummary,
         customer_data:dict
@@ -37,6 +43,7 @@ def validate_financial_data(
     ]
 
     for field in fields:
+        #Dynamically retrieves an attribute from an object. getattr(result,field) = result.annual_income
         if getattr(result,field)!= customer_data[field]:
             raise ValueError(
                 f"Incorrect financial data:{field}"
@@ -48,7 +55,8 @@ def generate_banking_summary(
 ) -> BankingSummary:
 
     if mock:
-        #Converts our regular Python function into a LangChain-compatible component.
+        #Here, RunnableLambda(mock_model) It converts a regular Python function into a LangChain-compatible runnable component.
+        #Notice that we are writing:RunnableLambda(mock_model) not RunnableLambda(mock_model()) We are passing the function itself, not executing it.
         model = RunnableLambda(mock_model)
 
     else:
@@ -70,9 +78,22 @@ def generate_banking_summary(
     #Connects prompt generation and model execution into a chain.
     chain = PROMPT | model
 
+    # The result of def mock_model(prompt_value:ChatPromptTemplate){} method comes here
     result = chain.invoke({
+        #json.dumps(customer_data) mean json string
         "customer_data": json.dumps(customer_data)
     })
+
+    #For better understanding, imagine removing the pipe operator and manually executing each component.
+    # instead of line 79 to 85 we can also write this way
+    # input_data ={
+    #     "customer_data" : json.dumps(customer_data)
+    # }
+    #
+    # #Excute the first component
+    # prompt_value= PROMPT.invoke(input_data)
+    #
+    # result=model.invoke(prompt_value)
 
     validate_financial_data(result, customer_data)
 
