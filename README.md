@@ -44,3 +44,15 @@
 - Implemented SQL queries for customer retrieval and loan aggregation.
 - Spring Boot database integration and repayment table pending.
 
+## Day 6 - Spring Boot and PostgreSQL Integration
+
+- Created repayments table and synthetic payment history.
+- Implemented customer repayment queries.
+- Configured Spring Boot with PostgreSQL and Spring Data JPA.
+- Created customer and loan entities, repositories and DTO.
+- Implemented customer financial summary retrieval.
+- Verified database integration using CommandLineRunner.
+- REST APIs, security and MCP integration pending.
+
+
+

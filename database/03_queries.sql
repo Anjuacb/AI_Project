@@ -44,3 +44,38 @@ GROUP BY
 
 ORDER BY c.customer_id;
 
+--Query 6 Retrieve customer repayment history
+SELECT
+    c.customer_id,
+    c.name,
+    l.loan_id,
+    l.loan_type,
+    r.payment_date,
+    r.payment_amount
+
+FROM customers c
+
+INNER JOIN loans l ON c.customer_id = l.customer_id
+
+--We are using INNER JOIN here because this particular query retrieves actual repayment transactions, not customers without repayments.
+INNER JOIN repayments r ON l.loan_id = r.loan_id
+
+WHERE c.customer_id = 'C1001'
+
+ORDER BY r.payment_date;
+
+--Query 7 Calculate total repayments by customer
+SELECT
+    c.customer_id,
+    c.name,
+    COALESCE(SUM(r.payment_amount),0) AS total_repayments
+
+FROM customers c
+
+LEFT JOIN loans l ON c.customer_id = l.customer_id
+
+LEFT JOIN repayments r ON l.loan_id = r.loan_id
+
+GROUP BY c.customer_id, c.name
+
+ORDER BY c.customer_id;

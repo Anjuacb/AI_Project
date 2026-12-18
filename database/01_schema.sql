@@ -40,3 +40,14 @@ CREATE TABLE loans(
         CHECK (status IN ('ACTIVE', 'CLOSED'))
 );
 
+CREATE TABLE repayments(
+--   BIGINT Equivalent to Java's Long. GENERATED ALWAYS AS IDENTITY : Database automatically generates the ID
+    repayment_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+--  REFERENCES loans(loan_id) : Ensures that the associated loan exists
+    loan_id VARCHAR(10) NOT NULL REFERENCES loans(loan_id),
+
+    payment_date DATE NOT NULL,
+
+    payment_amount NUMERIC(14, 2) NOT NULL CHECK (payment_amount > 0)
+);
+
